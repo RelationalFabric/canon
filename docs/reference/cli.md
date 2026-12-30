@@ -24,7 +24,7 @@ For unknown or incomplete commands, the CLI automatically provides suggestions a
 
 Initialize a new project with Canon scaffolding.
 
-**Description**: Creates configuration files, starter source, and Canon-aligned package scripts. This is the recommended way to bootstrap a new project with Canon.
+**Description**: Creates configuration files, starter source, and Canon-aligned package scripts. This is the recommended way to bootstrap a new project with Canon. Generated templates include `PRINCIPLES.md`, copied verbatim from the installed `@relational-fabric/canon` package (the single source of truth in this repository).
 
 **Flags**:
 - `--directory`, `-d` - Target directory for the new project (default: current directory)

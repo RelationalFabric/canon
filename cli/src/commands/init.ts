@@ -1,4 +1,5 @@
 import type { JsonFormattingOptions, JsonParseError } from '@relational-fabric/canon'
+import { copyFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { basename, relative, resolve } from 'node:path'
 import process from 'node:process'
@@ -26,6 +27,7 @@ const canonPackage = require('../../../package.json') as { readonly version: str
 
 const packageRoot = fileURLToPath(new URL('../../..', import.meta.url))
 const templatesDirectory = resolve(packageRoot, 'cli/templates/_templates')
+const principlesSourcePath = resolve(packageRoot, 'PRINCIPLES.md')
 const formattingOptions: JsonFormattingOptions = {
   insertSpaces: true,
   tabSize: 2,
@@ -181,6 +183,27 @@ export default class InitCommand extends CanonCommand {
       helpers: {},
       createPrompter,
     })
+
+    if (context.templates) {
+      await this.copyPrinciplesDocument(directory, context.force)
+    }
+  }
+
+  private async copyPrinciplesDocument(directory: string, force: boolean): Promise<void> {
+    if (!(await Files.pathExists(principlesSourcePath))) {
+      throw new Error(`Canon package is missing PRINCIPLES.md at ${principlesSourcePath}`)
+    }
+
+    const destination = resolve(directory, 'PRINCIPLES.md')
+    const destinationExists = await Files.pathExists(destination)
+
+    if (destinationExists && !force) {
+      this.log('skipped: PRINCIPLES.md')
+      return
+    }
+
+    await copyFile(principlesSourcePath, destination)
+    this.log(destinationExists ? 'force: PRINCIPLES.md' : 'added: PRINCIPLES.md')
   }
 
   private async updatePackageJson(
