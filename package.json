@@ -45,6 +45,7 @@
     "canon": "./bin/canon"
   },
   "files": [
+    "PRINCIPLES.md",
     "bin",
     "cli",
     "eslint.js",

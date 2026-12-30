@@ -33,7 +33,7 @@ npx canon init
 
 The CLI:
 
-- Generates Canon-aligned starter files (`tsconfig.json`, `eslint.config.js`, `.gitignore`, `README.md`)
+- Generates Canon-aligned starter files (`tsconfig.json`, `eslint.config.js`, `.gitignore`, `README.md`, `PRINCIPLES.md`)
 - Seeds `src/index.ts` with a sample export
 - Adds every Canon workflow script to `package.json`
 - Ensures `@relational-fabric/canon`, `eslint`, and `typescript` are recorded in `devDependencies`
